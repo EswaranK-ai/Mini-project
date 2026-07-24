@@ -1,0 +1,12 @@
+# Wokwi simulator configuration
+# Used by the Wokwi VS Code extension for local simulation with PlatformIO/Arduino-CLI builds.
+# When using wokwi.com directly, this file is not required - just paste
+# diagram.json + sketch.ino + libraries.txt into the online editor.
+
+[wokwi]
+version = 1
+firmware = "../.pio/build/esp32dev/firmware.bin"
+elf = "../.pio/build/esp32dev/firmware.elf"
+
+[wokwi.env]
+# Optional environment overrides for the simulated board

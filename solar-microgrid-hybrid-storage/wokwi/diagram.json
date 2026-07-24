@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "author": "Solar Microgrid Hybrid Storage Project",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_solar",
+      "top": -80,
+      "left": -220,
+      "attrs": { "value": "60", "label": "Solar Irradiance" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_load",
+      "top": 60,
+      "left": -220,
+      "attrs": { "value": "40", "label": "Load Demand" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_charging",
+      "top": -100,
+      "left": 260,
+      "attrs": { "color": "yellow", "label": "Charging" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_battery",
+      "top": -60,
+      "left": 260,
+      "attrs": { "color": "green", "label": "Battery Active" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_supercap",
+      "top": -20,
+      "left": 260,
+      "attrs": { "color": "blue", "label": "Supercap Active" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_charging",
+      "top": -100,
+      "left": 220,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_battery",
+      "top": -60,
+      "left": 220,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_supercap",
+      "top": -20,
+      "left": 220,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-ssd1306",
+      "id": "oled",
+      "top": 120,
+      "left": 60,
+      "attrs": { "i2cAddress": "0x3c" }
+    }
+  ],
+  "connections": [
+    ["esp:34", "pot_solar:SIG", "green", []],
+    ["pot_solar:VCC", "esp:3V3", "red", []],
+    ["pot_solar:GND", "esp:GND.1", "black", []],
+
+    ["esp:35", "pot_load:SIG", "green", []],
+    ["pot_load:VCC", "esp:3V3", "red", []],
+    ["pot_load:GND", "esp:GND.2", "black", []],
+
+    ["esp:25", "r_charging:1", "yellow", []],
+    ["r_charging:2", "led_charging:A", "yellow", []],
+    ["led_charging:C", "esp:GND.3", "black", []],
+
+    ["esp:26", "r_battery:1", "green", []],
+    ["r_battery:2", "led_battery:A", "green", []],
+    ["led_battery:C", "esp:GND.3", "black", []],
+
+    ["esp:27", "r_supercap:1", "blue", []],
+    ["r_supercap:2", "led_supercap:A", "blue", []],
+    ["led_supercap:C", "esp:GND.3", "black", []],
+
+    ["esp:21", "oled:SDA", "blue", []],
+    ["esp:22", "oled:SCL", "yellow", []],
+    ["oled:VCC", "esp:3V3", "red", []],
+    ["oled:GND", "esp:GND.4", "black", []]
+  ],
+  "dependencies": {}
+}
